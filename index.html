@@ -9,9 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#18161b,#efebe5);--mut:light-dark(#5d5862,#a7a1ab);--band:light-dark(#5a1d2a,#2c0f16);--bandink:#fbeee8;--acc:#e63946;--line:light-dark(#d9d4dc,#34333b);--card:light-dark(#f6f3f7,#1b1c22);--wall:light-dark(#241f27,#e9e4ec);
---r0:light-dark(#fddcc0,#4b3424);--r1:light-dark(#cfe7f6,#22394a);--r2:light-dark(#dcefcc,#2d4128);--r3:light-dark(#f7d3e3,#4a2838);--r4:light-dark(#e4dafb,#352d4e);--r5:light-dark(#fff0a8,#4a4220)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-fktheme=light]{--ld0:#ffffff;--ld1:#18161b;--ld2:#5d5862;--ld3:#5a1d2a;--ld4:#d9d4dc;--ld5:#f6f3f7;--ld6:#241f27;--ld7:#fddcc0;--ld8:#cfe7f6;--ld9:#dcefcc;--ld10:#f7d3e3;--ld11:#e4dafb;--ld12:#fff0a8;--ld13:#f4f2f8;--ld14:#ffffff;--ld15:#faf9fc;--ld16:#1c1a2e;--ld17:#6b6880;--ld18:#e6e2ef;--ld19:#ebe7f3;--ld20:rgba(91,52,168,.07);--ld21:rgba(255,91,107,.05);--ld22:#8a5a00;--ld23:#1c1a2e;--ld24:var(--brand2);--ld25:#7a4f00;--ld26:var(--brand2)}
+:root[data-fktheme=dark]{--ld0:#121317;--ld1:#efebe5;--ld2:#a7a1ab;--ld3:#2c0f16;--ld4:#34333b;--ld5:#1b1c22;--ld6:#e9e4ec;--ld7:#4b3424;--ld8:#22394a;--ld9:#2d4128;--ld10:#4a2838;--ld11:#352d4e;--ld12:#4a4220;--ld13:#0f0e17;--ld14:#1a1926;--ld15:#211f2f;--ld16:#f2f0f8;--ld17:#a29fb8;--ld18:#2d2a3d;--ld19:#252334;--ld20:rgba(91,52,168,.16);--ld21:rgba(255,91,107,.07);--ld22:#ffcf6b;--ld23:#05040a;--ld24:#c9b5ff;--ld25:#ffd37a;--ld26:#d4c4ff}
+@media (prefers-color-scheme:dark){:root:not([data-fktheme]){--ld0:#121317;--ld1:#efebe5;--ld2:#a7a1ab;--ld3:#2c0f16;--ld4:#34333b;--ld5:#1b1c22;--ld6:#e9e4ec;--ld7:#4b3424;--ld8:#22394a;--ld9:#2d4128;--ld10:#4a2838;--ld11:#352d4e;--ld12:#4a4220;--ld13:#0f0e17;--ld14:#1a1926;--ld15:#211f2f;--ld16:#f2f0f8;--ld17:#a29fb8;--ld18:#2d2a3d;--ld19:#252334;--ld20:rgba(91,52,168,.16);--ld21:rgba(255,91,107,.07);--ld22:#ffcf6b;--ld23:#05040a;--ld24:#c9b5ff;--ld25:#ffd37a;--ld26:#d4c4ff}}
+:root{color-scheme:light dark;--bg:var(--ld0);--ink:var(--ld1);--mut:var(--ld2);--band:var(--ld3);--bandink:#fbeee8;--acc:#e63946;--line:var(--ld4);--card:var(--ld5);--wall:var(--ld6);
+--r0:var(--ld7);--r1:var(--ld8);--r2:var(--ld9);--r3:var(--ld10);--r4:var(--ld11);--r5:var(--ld12)}
+html:root[data-fktheme=light],html:root[data-fktheme=light] body{color-scheme:light!important}html:root[data-fktheme=dark],html:root[data-fktheme=dark] body{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Special Elite",Courier,monospace;font-weight:400;line-height:1.05;margin:0}
@@ -19,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>try{var th=localStorage.getItem("ferbokus-theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th;}catch(e){}</script>
+<script>(function(){var th=null;try{th=localStorage.getItem("ferbokus-theme");}catch(e){}if(th!=="light"&&th!=="dark"){th=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.dataset.fktheme=th;})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b1436">
 <link rel="icon" href="icon-192.png">
@@ -28,6 +31,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <meta name="description" content="Ferbokus: misterios de lógica estilo murdoku. Un caso diario, uno semanal y casos clásicos gratis.">
 </head>
 <body>
+<div id="fbg" aria-hidden="true"></div>
 
 <style>
 header{background:var(--band);color:var(--bandink);padding:18px 16px 14px}
@@ -437,18 +441,18 @@ footer a{color:inherit}
 <style id="v2">
 /* ================= Ferbokus v2: estética ================= */
 :root{
- --bg:light-dark(#f4f2f8,#0f0e17);--card:light-dark(#ffffff,#1a1926);--card2:light-dark(#faf9fc,#211f2f);
- --ink:light-dark(#1c1a2e,#f2f0f8);--mut:light-dark(#6b6880,#a29fb8);--line:light-dark(#e6e2ef,#2d2a3d);
+ --bg:var(--ld13);--card:var(--ld14);--card2:var(--ld15);
+ --ink:var(--ld16);--mut:var(--ld17);--line:var(--ld18);
  --brand:#2a1d52;--brand2:#5b34a8;--acc:#ff5b6b;--gold:#f7b733;--ok:#16a34a;
  --band:#241a46;--bandink:#fff;
  --sh1:0 1px 2px rgba(28,22,60,.06),0 2px 8px rgba(28,22,60,.05);
  --sh2:0 10px 30px -10px rgba(28,22,60,.28);
  --rad:16px;
- --seg:light-dark(#ebe7f3,#252334);
+ --seg:var(--ld19);
  --fd:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
 }
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased;
- background-image:radial-gradient(1200px 500px at 100% -10%,light-dark(rgba(91,52,168,.07),rgba(91,52,168,.16)),transparent 60%),radial-gradient(900px 400px at -10% 30%,light-dark(rgba(255,91,107,.05),rgba(255,91,107,.07)),transparent 60%);background-attachment:fixed}
+ background-image:radial-gradient(1200px 500px at 100% -10%,var(--ld20),transparent 60%),radial-gradient(900px 400px at -10% 30%,var(--ld21),transparent 60%);background-attachment:fixed}
 h1,h2,h3,.hsec,.big h3,.pack h2{font-family:var(--fd);font-weight:800;letter-spacing:-.02em}
 button{-webkit-tap-highlight-color:transparent}
 .ic{width:20px;height:20px;flex:none}
@@ -514,7 +518,7 @@ h3.lvl:nth-of-type(2)::before{background:var(--gold)}h3.lvl:nth-of-type(3)::befo
 .card b{font-size:14.5px;font-weight:700}
 .st{font-size:11.5px;font-weight:700;padding:3px 9px;background:var(--seg);color:var(--mut)}
 .st.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.st.go{background:color-mix(in srgb,var(--gold) 25%,transparent);color:light-dark(#8a5a00,#ffcf6b)}
+.st.go{background:color-mix(in srgb,var(--gold) 25%,transparent);color:var(--ld22)}
 .pack{border-radius:26px;padding:22px;background:linear-gradient(140deg,#1d1640 0%,#3b2380 60%,#6b3fd0 100%);box-shadow:var(--sh2);position:relative;overflow:hidden}
 .pack::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,91,107,.45),transparent 65%);pointer-events:none}
 .pack>*{position:relative;z-index:1}
@@ -531,18 +535,18 @@ main{gap:22px}
 .rosa{color:var(--acc)}
 .colL,.rowL{font-weight:700;color:var(--mut);opacity:.8}
 #board{border:6px solid #1c1a2e;border-radius:16px;box-shadow:0 24px 50px -18px rgba(28,20,70,.55),0 0 0 1px rgba(0,0,0,.25)}
-#board{border-color:light-dark(#1c1a2e,#05040a)}
+#board{border-color:var(--ld23)}
 .lab{border-radius:6px;font-weight:700;font-size:12.5px;background:color-mix(in srgb,#fff 82%,transparent);color:#1c1a2e;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .tok{border-width:2.5px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .tools{gap:8px}
 .tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh1);font-weight:600;font-size:14.5px;transition:transform .1s,background .15s}
 .tools button:active{transform:scale(.97)}
 .tools .ic{width:18px;height:18px}
-#names[aria-pressed=true],#autox[aria-pressed=true]{background:color-mix(in srgb,var(--brand2) 14%,var(--card));color:light-dark(var(--brand2),#c9b5ff);border-color:color-mix(in srgb,var(--brand2) 40%,transparent)}
+#names[aria-pressed=true],#autox[aria-pressed=true]{background:color-mix(in srgb,var(--brand2) 14%,var(--card));color:var(--ld24);border-color:color-mix(in srgb,var(--brand2) 40%,transparent)}
 .seg{background:var(--seg);border:0;border-radius:14px;padding:4px;gap:4px}
 .seg button{border:0!important;border-radius:10px!important;background:transparent;box-shadow:none;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(28,22,60,.15)}
-#hint{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-color:color-mix(in srgb,var(--gold) 45%,transparent);color:light-dark(#7a4f00,#ffd37a)}
+#hint{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-color:color-mix(in srgb,var(--gold) 45%,transparent);color:var(--ld25)}
 #tutoB{display:none}
 .tools .colabB{border:0}
 .guia{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);box-shadow:var(--sh1);padding:12px 14px}
@@ -586,7 +590,7 @@ details summary{font-weight:700}
 .fbk label{position:relative}
 .fbk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .fbk span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-weight:600;font-size:14px;line-height:1.2}
-.fbk input:checked+span{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 12%,var(--card));color:light-dark(var(--brand2),#d4c4ff)}
+.fbk input:checked+span{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 12%,var(--card));color:var(--ld26)}
 .fbk input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
 .fbl{font-weight:700;font-size:15px;margin-top:4px}
 .fbl small{font-weight:500;color:var(--mut)}
@@ -613,6 +617,12 @@ header p{display:none!important}
 .thm[aria-checked=true]{background:rgba(247,183,51,.18);border-color:rgba(247,183,51,.45);color:#ffd57a}
 @media(max-width:999px){.thm .tl{display:none}}
 :root{transition:background-color .2s}
+
+html:root[data-fktheme],html:root[data-fktheme] body{background-color:var(--bg)!important;color:var(--ink)!important}
+html:root[data-fktheme] body{background-image:radial-gradient(1200px 500px at 100% -10%,var(--ld20),transparent 60%),radial-gradient(900px 400px at -10% 30%,var(--ld21),transparent 60%)!important;min-height:100vh}
+
+#fbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,var(--ld20),transparent 60%),radial-gradient(900px 400px at -10% 30%,var(--ld21),transparent 60%)}
+html:root[data-fktheme] #fbg{color-scheme:inherit}
 </style>
 <footer>Ferbokus es un juego de lógica estilo murdoku, hecho por <a href="https://www.tiktok.com/@ferbapps">@ferbapps</a> · Casos generados por computadora, cada uno con una sola solución. · <a href="#" id="colabF">Colaborá con el juego</a> · <a href="#" id="fbF2">Sugerencias y reclamos</a></footer>
 
@@ -1357,7 +1367,7 @@ function fbOpen(){
 $('helpB').onclick = ()=>tOpen();
 // ---------- modo claro / oscuro ----------
 const mqDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-function isDark(){ const t=document.documentElement.dataset.theme; return t ? t==='dark' : !!(mqDark && mqDark.matches); }
+function isDark(){ const t=document.documentElement.dataset.fktheme; return t ? t==='dark' : !!(mqDark && mqDark.matches); }
 function paintTheme(){
  const d=isDark(), b=$('themeB');
  b.setAttribute('aria-checked', String(d));
@@ -1368,11 +1378,11 @@ function paintTheme(){
 }
 $('themeB').onclick = ()=>{
  const next = isDark() ? 'light' : 'dark';
- document.documentElement.dataset.theme = next;
+ document.documentElement.dataset.fktheme = next;
  try{ localStorage.setItem('ferbokus-theme', next); }catch(e){}
  paintTheme();
 };
-if (mqDark && mqDark.addEventListener) mqDark.addEventListener('change', paintTheme);
+if (mqDark && mqDark.addEventListener) mqDark.addEventListener('change', ()=>{ let s=null; try{ s=localStorage.getItem('ferbokus-theme'); }catch(e){} if (!s) document.documentElement.dataset.fktheme = mqDark.matches?'dark':'light'; paintTheme(); });
 paintTheme();
 $('fbB').onclick = fbOpen; $('hFb').onclick = fbOpen;
 $('fbF2').onclick = e=>{ e.preventDefault(); fbOpen(); };
