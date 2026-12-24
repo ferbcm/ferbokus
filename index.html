@@ -25,9 +25,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <script>(function(){var th=null;try{th=localStorage.getItem("ferbokus-theme");}catch(e){}if(th!=="light"&&th!=="dark"){th=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.dataset.fktheme=th;})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b1436">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ferbokus">
 <meta name="description" content="Ferbokus: misterios de lógica estilo murdoku. Un caso diario, uno semanal y casos clásicos gratis.">
 </head>
 <body>
@@ -624,6 +626,7 @@ html:root[data-fktheme] body{background-image:radial-gradient(1200px 500px at 10
 #fbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,var(--ld20),transparent 60%),radial-gradient(900px 400px at -10% 30%,var(--ld21),transparent 60%)}
 html:root[data-fktheme] #fbg{color-scheme:inherit}
 .big::after{display:none!important}
+@media(max-width:480px){.brand .sub{display:none}}
 </style>
 <footer>Ferbokus es un juego de lógica estilo murdoku, hecho por <a href="https://www.tiktok.com/@ferbapps">@ferbapps</a> · Casos generados por computadora, cada uno con una sola solución. · <a href="#" id="colabF">Colaborá con el juego</a> · <a href="#" id="fbF2">Sugerencias y reclamos</a></footer>
 
